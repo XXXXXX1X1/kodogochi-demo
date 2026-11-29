@@ -3,11 +3,31 @@ on:
   push:
   pull_request:
 jobs:
-  check:
+  lint:
+    name: Линтер (ruff)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Проверка status.txt
-        run: |
-          echo "status.txt: $(cat status.txt)"
-          test "$(tr -d '[:space:]' < status.txt)" = ok
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - name: Установка зависимостей
+        run: pip install -r requirements-dev.txt
+      - name: Линтер (ruff)
+        run: ruff check .
+  test:
+    name: Тесты (pytest)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - name: Установка зависимостей
+        run: pip install -r requirements-dev.txt
+      - name: Тесты (pytest)
+        run: pytest -v -ra --tb=short
