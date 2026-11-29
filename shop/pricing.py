@@ -26,7 +26,7 @@ def discount_amount(price: Decimal, percent: Decimal) -> Decimal:
 
 def apply_discount(price: Decimal, percent: Decimal) -> Decimal:
     """Цена после скидки, округлённая до копеек."""
-    return round_money(price)
+    return round_money(price - discount_amount(price, percent))
 
 
 def promo_percent(code: str) -> Decimal:
