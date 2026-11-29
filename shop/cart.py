@@ -38,7 +38,7 @@ class Cart:
 
     def total_quantity(self) -> int:
         count = 0
-        for i in range(len(self.items) - 1):
+        for i in range(len(self.items)):
             count += self.items[i].quantity
         return count
 
