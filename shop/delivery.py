@@ -1,4 +1,4 @@
-"""Доставка: стоимость по весу и зоне."""
+"""Доставка: стоимость по весу и зоне, сроки."""
 
 from decimal import Decimal
 from math import ceil
@@ -8,6 +8,7 @@ ZONE_RATES = {
     "region": Decimal("450"),
     "country": Decimal("900"),
 }
+ZONE_DAYS = {"city": 1, "region": 3, "country": 7}
 INCLUDED_WEIGHT_KG = Decimal("2")
 PER_EXTRA_KG = Decimal("50")
 FREE_DELIVERY_FROM = Decimal("5000")
@@ -22,3 +23,9 @@ def delivery_cost(weight_kg: Decimal, zone: str, order_total: Decimal = Decimal(
     base = ZONE_RATES[zone]
     extra_kg = max(0, ceil(weight_kg - INCLUDED_WEIGHT_KG))
     return (base + extra_kg * PER_EXTRA_KG).quantize(Decimal("0.01"))
+
+
+def delivery_days(zone: str, express: bool = False) -> int:
+    """Срок доставки в днях; экспресс вдвое быстрее, но не меньше одного дня."""
+    days = ZONE_DAYS[zone]
+    return max(1, ceil(days / 2)) if express else days

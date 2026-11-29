@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from decimal import Decimal
 
-from shop.pricing import add_vat, apply_discount, promo_percent, round_money
+from shop.pricing import add_vat, apply_discount, bulk_percent, promo_percent, round_money
 
 
 @dataclass
@@ -16,7 +16,8 @@ class Item:
 
     @property
     def line_total(self) -> Decimal:
-        return self.price * self.quantity
+        """Сумма по позиции с оптовой скидкой за количество."""
+        return apply_discount(self.price * self.quantity, bulk_percent(self.quantity))
 
 
 class Cart:
@@ -36,11 +37,11 @@ class Cart:
     def remove(self, sku: str) -> None:
         self.items = [item for item in self.items if item.sku != sku]
 
+    def is_empty(self) -> bool:
+        return not self.items
+
     def total_quantity(self) -> int:
-        count = 0
-        for i in range(len(self.items)):
-            count += self.items[i].quantity
-        return count
+        return sum(item.quantity for item in self.items)
 
     def total_weight(self) -> Decimal:
         return sum((item.weight_kg * item.quantity for item in self.items), Decimal("0"))
@@ -53,5 +54,5 @@ class Cart:
         self.promo_code = code
 
     def total(self) -> Decimal:
-        percent = promo_percent(self.promo_code) if self.promo_code else Decimal("0")
+        percent = promo_percent(self.promo_code) if self.promo_code is not None else Decimal("0")
         return add_vat(apply_discount(self.subtotal(), percent))

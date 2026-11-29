@@ -11,6 +11,11 @@ PROMO_CODES = {
     "VIP30": Decimal("30"),
 }
 
+BULK_STEPS = (
+    (50, Decimal("10")),
+    (10, Decimal("5")),
+)
+
 
 def round_money(value: Decimal) -> Decimal:
     """Округляет до копеек: 0.005 и выше всегда вверх (так считает бухгалтерия)."""
@@ -35,6 +40,14 @@ def promo_percent(code: str) -> Decimal:
     if percent is None:
         raise ValueError(f"Неизвестный промокод: {code!r}")
     return percent
+
+
+def bulk_percent(quantity: int) -> Decimal:
+    """Оптовая скидка за количество одного товара: от 10 штук 5%, от 50 штук 10%."""
+    for threshold, percent in BULK_STEPS:
+        if quantity >= threshold:
+            return percent
+    return Decimal("0")
 
 
 def add_vat(net: Decimal) -> Decimal:
