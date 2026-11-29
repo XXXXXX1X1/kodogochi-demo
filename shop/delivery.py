@@ -5,7 +5,7 @@ from math import ceil
 
 ZONE_RATES = {
     "city": Decimal("200"),
-    "regoin": Decimal("450"),
+    "region": Decimal("450"),
     "country": Decimal("900"),
 }
 INCLUDED_WEIGHT_KG = Decimal("2")
