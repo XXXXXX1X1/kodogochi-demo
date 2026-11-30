@@ -10,7 +10,7 @@ target-version = "py312"
 extend-exclude = ["sim", ".sim-tmp"]
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "B", "NAMING"]
+select = ["E", "F", "I", "B"]
 
 [tool.mypy]
 python_version = "3.12"
