@@ -18,7 +18,7 @@ def delivery_cost(weight_kg: Decimal, zone: str, order_total: Decimal = Decimal(
     """Базовая ставка зоны включает 2 кг, каждый следующий начатый кг стоит 50 руб."""
     if weight_kg <= 0:
         raise ValueError("Вес должен быть больше нуля")
-    if order_total > FREE_DELIVERY_FROM:
+    if order_total >= FREE_DELIVERY_FROM:
         return Decimal("0.00")
     base = ZONE_RATES[zone]
     extra_kg = max(0, ceil(weight_kg - INCLUDED_WEIGHT_KG))
