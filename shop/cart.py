@@ -38,10 +38,10 @@ class Cart:
         self.items = [item for item in self.items if item.sku != sku]
 
     def is_empty(self) -> bool:
-        return len(self.items) == 0
+        return not self.items
 
     def total_quantity(self) -> int:
-        return len(self.items)
+        return sum(item.quantity for item in self.items)
 
     def total_weight(self) -> Decimal:
         return sum((item.weight_kg * item.quantity for item in self.items), Decimal("0"))
