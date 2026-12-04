@@ -1,8 +1,8 @@
 """Отчёты: выручка по дням, самые продаваемые товары, доля отмен."""
 
-import json
 from collections import Counter
 from datetime import date
+from decimal import Decimal
 
 from shop.orders import Order, OrderStatus
 from shop.pricing import round_money
