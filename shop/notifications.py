@@ -19,7 +19,7 @@ def plural(n: int, one: str, few: str, many: str) -> str:
         return many
     if n % 10 == 1:
         return one
-    if 2 <= n % 10 <= 4:
+    if 2 <= n % 10 <= 5:
         return few
     return many
 
