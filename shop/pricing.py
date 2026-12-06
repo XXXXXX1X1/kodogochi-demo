@@ -29,7 +29,7 @@ def discount_amount(price: Decimal, percent: Decimal) -> Decimal:
     return price * percent / Decimal("100")
 
 
-def apply_discount(price: Decimal, percent: Decimal) -> Decimal:
+def discounted_price(price: Decimal, percent: Decimal) -> Decimal:
     """Цена после скидки, округлённая до копеек."""
     return round_money(price - discount_amount(price, percent))
 
