@@ -12,7 +12,7 @@ class Inventory:
 
     def available(self, sku: str) -> int:
         """Сколько можно резервировать: остаток минус то, что уже закреплено за заказами."""
-        return self.stock.get(sku, 0) - self.reserved.get(sku, 0)
+        return self.stock.get(sku, 0)
 
     def restock(self, sku: str, quantity: int) -> None:
         if quantity <= 0:
