@@ -36,7 +36,7 @@ def apply_discount(price: Decimal, percent: Decimal) -> Decimal:
 
 def promo_percent(code: str) -> Decimal:
     """Процент скидки по промокоду. Регистр и пробелы по краям не важны."""
-    percent = PROMO_CODES.get(code.strip())
+    percent = PROMO_CODES.get(code.strip().upper())
     if percent is None:
         raise ValueError(f"Неизвестный промокод: {code!r}")
     return percent
