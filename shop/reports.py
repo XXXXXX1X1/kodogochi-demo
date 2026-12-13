@@ -7,7 +7,7 @@ from decimal import Decimal
 from shop.orders import Order, OrderStatus
 from shop.pricing import round_money
 
-REVENUE_STATUSES = (OrderStatus.PAID, OrderStatus.SHIPPED, OrderStatus.DELIVERED)
+REVENUE_STATUSES = (OrderStatus.NEW, OrderStatus.PAID, OrderStatus.SHIPPED, OrderStatus.DELIVERED)
 
 
 def daily_revenue(orders: list[Order], day: date) -> Decimal:
