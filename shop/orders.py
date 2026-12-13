@@ -46,8 +46,8 @@ class Order:
         self.history = [self.status]
 
     @property
-    def total(self) -> str:
-        return str(self.goods_total + self.delivery)
+    def total(self) -> Decimal:
+        return self.goods_total + self.delivery
 
     def transition(self, new_status: OrderStatus) -> None:
         if new_status not in ALLOWED_TRANSITIONS[self.status]:
