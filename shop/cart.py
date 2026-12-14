@@ -12,7 +12,7 @@ class Item:
     name: str
     price: Decimal
     quantity: int = 1
-    weight_kg: Decimal = Decimal("0.5")
+    weight: Decimal = Decimal("0.5")
 
     @property
     def line_total(self) -> Decimal:
