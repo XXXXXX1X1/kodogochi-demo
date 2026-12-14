@@ -47,7 +47,7 @@ class Order:
 
     @property
     def total(self) -> str:
-        return self.goods_total + self.delivery
+        return str(self.goods_total + self.delivery)
 
     def transition(self, new_status: OrderStatus) -> None:
         if new_status not in ALLOWED_TRANSITIONS[self.status]:
