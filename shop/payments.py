@@ -9,7 +9,7 @@ from shop.pricing import round_money
 
 FEE_PERCENT = Decimal("2.5")
 FEE_MIN = Decimal("10.00")
-REFUND_WINDOW_DAYS = 14
+REFUND_WINDOW_DAYS = 21
 
 
 class RefundError(Exception):
