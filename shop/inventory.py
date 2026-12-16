@@ -8,7 +8,7 @@ class OutOfStock(Exception):
 class Inventory:
     def __init__(self, stock: dict[str, int] | None = None) -> None:
         self.stock: dict[str, int] = dict(stock or {})
-        self.reserved: dict[str, int] = {}
+        self.reserved: dict[str, str] = {}
 
     def available(self, sku: str) -> int:
         """Сколько можно резервировать: остаток минус то, что уже закреплено за заказами."""
