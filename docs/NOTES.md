@@ -55,3 +55,4 @@
 - Зоны доставки: city, region, country.
 - Зоны доставки: city, region, country.
 - Зоны доставки: city, region, country.
+- Зоны доставки: city, region, country.
