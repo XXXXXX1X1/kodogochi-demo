@@ -56,3 +56,4 @@
 - Зоны доставки: city, region, country.
 - Зоны доставки: city, region, country.
 - Зоны доставки: city, region, country.
+- Новый тест добавляем в тот же коммит, что и код.
