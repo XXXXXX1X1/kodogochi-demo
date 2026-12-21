@@ -57,4 +57,4 @@ def add_vat(net: Decimal) -> Decimal:
 
 def vat_part(gross: Decimal) -> Decimal:
     """Сколько НДС содержится в цене, уже включающей налог."""
-    return round_money(gross - gross / (1 + VAT_RATE))
+    return round_money(gross * VAT_RATE / (1 + VAT_RATE))
