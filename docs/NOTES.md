@@ -68,3 +68,4 @@
 - Зоны доставки: city, region, country.
 - Зоны доставки: city, region, country.
 - Зоны доставки: city, region, country.
+- Промокоды хранятся в PROMO_CODES, регистр не важен.
