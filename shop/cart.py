@@ -38,7 +38,7 @@ class Cart:
         self.items = [item for item in self.items if item.sku != sku]
 
     def is_empty(self) -> bool:
-        return not self.items
+        return len(self.items) == 0
 
     def total_quantity(self) -> int:
         return len(self.items)
