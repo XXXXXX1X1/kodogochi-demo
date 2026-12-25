@@ -15,7 +15,7 @@ SMS_TEMPLATES = {
 
 def plural(n: int, one: str, few: str, many: str) -> str:
     """Форма слова для числа: 1 товар, 2 товара, 5 товаров, 11 товаров, 21 товар."""
-    if n % 100 in range(11, 14):
+    if n % 100 in range(11, 15):
         return many
     if n % 10 == 1:
         return one
