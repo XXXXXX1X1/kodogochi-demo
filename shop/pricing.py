@@ -26,12 +26,12 @@ def discount_amount(price: Decimal, percent: Decimal) -> Decimal:
     """Сколько рублей составляет скидка в процентах от цены."""
     if not Decimal("0") <= percent <= Decimal("100"):
         raise ValueError(f"Скидка должна быть от 0 до 100%, получено {percent}")
-    return price * (percent / Decimal("100"))
+    return price * percent / Decimal("100")
 
 
 def apply_discount(price: Decimal, percent: Decimal) -> Decimal:
     """Цена после скидки, округлённая до копеек."""
-    return round_money(price)
+    return round_money(price - discount_amount(price, percent))
 
 
 def promo_percent(code: str) -> Decimal:
