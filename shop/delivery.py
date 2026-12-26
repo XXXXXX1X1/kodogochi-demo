@@ -14,7 +14,7 @@ PER_EXTRA_KG = Decimal("50")
 FREE_DELIVERY_FROM = Decimal("5000")
 
 
-def delivery_cost(weight_kg: Decimal, zone: str, order_total: Decimal = Decimal("0")) -> Decimal:
+def delivery_cost(zone: str, weight_kg: Decimal, order_total: Decimal = Decimal("0")) -> Decimal:
     """Базовая ставка зоны включает 2 кг, каждый следующий начатый кг стоит 50 руб."""
     if weight_kg <= 0:
         raise ValueError("Вес должен быть больше нуля")
