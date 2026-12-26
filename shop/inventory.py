@@ -24,7 +24,7 @@ class Inventory:
             raise OutOfStock(f"{sku}: нужно {quantity}, доступно {self.available(sku)}")
         self.reserved[sku] = self.reserved.get(sku, 0) + quantity
 
-    def release_stock(self, sku: str, quantity: int) -> None:
+    def release(self, sku: str, quantity: int) -> None:
         """Снимает резерв, например при отмене заказа."""
         self.reserved[sku] = max(0, self.reserved.get(sku, 0) - quantity)
 
