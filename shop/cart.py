@@ -54,5 +54,5 @@ class Cart:
         self.promo_code = code
 
     def total(self) -> Decimal:
-        percent = promo_percent(self.promo_code) if self.promo_code is not None else Decimal("0")
+        percent = promo_percent(self.promo_code) if self.promo_code != None else Decimal("0")
         return add_vat(apply_discount(self.subtotal(), percent))
