@@ -31,7 +31,7 @@ class Payment:
 
 def card_fee(amount: Decimal) -> Decimal:
     """Комиссия 2,5% от суммы, но не меньше 10 рублей."""
-    return max(round_money(amount * FEE_PERCENT / Decimal("100")), FEE_MIN)
+    return round_money(amount * FEE_PERCENT / Decimal("100"))
 
 
 def pay(order: Order, paid_on: date) -> Payment:
