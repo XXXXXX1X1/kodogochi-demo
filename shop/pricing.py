@@ -13,7 +13,7 @@ PROMO_CODES = {
 
 BULK_STEPS = (
     (50, Decimal("10")),
-    (11, Decimal("5")),
+    (10, Decimal("5")),
 )
 
 
