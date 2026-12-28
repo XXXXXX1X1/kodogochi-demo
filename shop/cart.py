@@ -41,7 +41,7 @@ class Cart:
         return not self.items
 
     def total_quantity(self) -> int:
-        return sum(item.quantity for item in self.items)
+        return len(self.items)
 
     def total_weight(self) -> Decimal:
         return sum((item.weight_kg * item.quantity for item in self.items), Decimal("0"))
