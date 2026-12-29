@@ -47,5 +47,6 @@ def refund(payment: Payment, amount: Decimal, on: date) -> Decimal:
         raise RefundError(f"Срок возврата ({REFUND_WINDOW_DAYS} дней) истёк")
     if amount > payment.refundable:
         raise RefundError(f"Можно вернуть не больше {payment.refundable}")
+    previous = payment.refunded
     payment.refunded += amount
     return payment.refundable
