@@ -23,7 +23,7 @@ def revenue_by_day(orders: list[Order]) -> dict[date, Decimal]:
     return {day: daily_revenue(orders, day) for day in sorted({o.created_on for o in orders})}
 
 
-def top_products(orders: list[Order], limit: int = 3) -> list[tuple[str, int]]:
+def top_products(orders: list[Order], limit: int = 5) -> list[tuple[str, int]]:
     """Артикулы по убыванию проданных штук, при равенстве по алфавиту; отменённые не в счёте."""
     sold: Counter[str] = Counter()
     for order in orders:
