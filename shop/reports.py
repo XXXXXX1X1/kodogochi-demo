@@ -1,6 +1,5 @@
 """Отчёты: выручка по дням, самые продаваемые товары, доля отмен."""
 
-import json
 from collections import Counter
 from datetime import date
 from decimal import Decimal
