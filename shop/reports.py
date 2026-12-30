@@ -4,7 +4,7 @@ from collections import Counter
 from datetime import date
 from decimal import Decimal
 
-from shop.order import Order, OrderStatus
+from shop.orders import Order, OrderStatus
 from shop.pricing import round_money
 
 REVENUE_STATUSES = (OrderStatus.PAID, OrderStatus.SHIPPED, OrderStatus.DELIVERED)
