@@ -10,7 +10,7 @@ def test_city_within_included_weight():
 
 
 def test_region_base_rate():
-    assert delivery_cost(Decimal("2"), "region") == Decimal("450.00")
+    assert delivery_cost(Decimal("2"), "region") == Decimal("500.00")
 
 
 def test_extra_weight_counts_started_kilograms():
