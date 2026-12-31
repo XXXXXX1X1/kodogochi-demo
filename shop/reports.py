@@ -30,7 +30,7 @@ def top_products(orders: list[Order], limit: int = 3) -> list[tuple[str, int]]:
         if order.status is not OrderStatus.CANCELLED:
             for item in order.items:
                 sold[item.sku] += item.quantity
-    ranked = sorted(sold.items(), key=lambda pair: (pair[1], pair[0]))
+    ranked = sorted(sold.items(), key=lambda pair: (-pair[1], pair[0]))
     return ranked[:limit]
 
 
