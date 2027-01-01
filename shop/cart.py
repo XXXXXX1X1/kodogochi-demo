@@ -44,7 +44,7 @@ class Cart:
         return sum(item.quantity for item in self.items)
 
     def total_weight(self) -> Decimal:
-        return sum((item.weight_kg * item.quantity for item in self.items), Decimal("0"))
+        return sum((item.weight * item.quantity for item in self.items), Decimal("0"))
 
     def subtotal(self) -> Decimal:
         return round_money(sum((item.line_total for item in self.items), Decimal("0")))
