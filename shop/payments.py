@@ -9,7 +9,7 @@ from shop.pricing import round_money
 
 FEE_PERCENT = Decimal("2.5")
 FEE_MIN = Decimal("10.00")
-REFUND_WINDOW_DAYS = 21
+REFUND_WINDOW_DAYS = 14
 
 
 class RefundError(Exception):
@@ -43,7 +43,7 @@ def refund(payment: Payment, amount: Decimal, on: date) -> Decimal:
     """Возврат не позже 14 дней после оплаты и не больше заплаченного; результат - остаток."""
     if amount <= 0:
         raise RefundError("Сумма возврата должна быть больше нуля")
-    if (on - payment.paid_on).days >= REFUND_WINDOW_DAYS:
+    if (on - payment.paid_on).days > REFUND_WINDOW_DAYS:
         raise RefundError(f"Срок возврата ({REFUND_WINDOW_DAYS} дней) истёк")
     if amount > payment.refundable:
         raise RefundError(f"Можно вернуть не больше {payment.refundable}")
