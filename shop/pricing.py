@@ -1,6 +1,6 @@
 """Цены: скидки, промокоды, НДС и округление денег."""
 
-from decimal import ROUND_HALF_EVEN, Decimal
+from decimal import ROUND_HALF_UP, Decimal
 
 VAT_RATE = Decimal("0.20")
 CENT = Decimal("0.01")
@@ -19,7 +19,7 @@ BULK_STEPS = (
 
 def round_money(value: Decimal) -> Decimal:
     """Округляет до копеек: 0.005 и выше всегда вверх (так считает бухгалтерия)."""
-    return value.quantize(CENT, rounding=ROUND_HALF_EVEN)
+    return value.quantize(CENT, rounding=ROUND_HALF_UP)
 
 
 def discount_amount(price: Decimal, percent: Decimal) -> Decimal:
